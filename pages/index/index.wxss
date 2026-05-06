@@ -1,0 +1,84 @@
+/* 首页样式：简洁卡片网格，颜色跟随全局 CSS 变量（浅色 / 深色） */
+
+.page {
+  min-height: 100vh;
+  /* 预留 TabBar + 底部安全区 */
+  padding: 48rpx 32rpx calc(160rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+.header {
+  margin-bottom: 56rpx;
+}
+
+.header-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.header-date {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.header-week {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-top: 8rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 28rpx;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.mood-card {
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  padding: 40rpx 24rpx;
+  text-align: center;
+  border: 2rpx solid transparent;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mood-card:active {
+  transform: scale(0.98);
+}
+
+.mood-card--active {
+  border-color: var(--accent);
+}
+
+.mood-emoji {
+  display: block;
+  font-size: 72rpx;
+  line-height: 1.2;
+  margin-bottom: 16rpx;
+}
+
+.mood-label {
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.hint {
+  margin-top: 40rpx;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}

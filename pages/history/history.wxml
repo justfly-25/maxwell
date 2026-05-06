@@ -1,0 +1,38 @@
+<!-- 历史记录：按日期倒序；展示心情、备注与 AI 鼓励/建议 -->
+<view class="page">
+  <block wx:if="{{isEmpty}}">
+    <view class="empty-wrap">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">还没有记录，快去记录今天的心情吧</text>
+    </view>
+  </block>
+
+  <view wx:else class="list">
+    <view wx:for="{{list}}" wx:key="id" class="item">
+      <view class="item-top">
+        <text class="item-date">{{item.dateDisplay}}</text>
+        <text class="item-emoji">{{item.emoji}}</text>
+      </view>
+      <text wx:if="{{item.note}}" class="item-note">{{item.note}}</text>
+
+      <view wx:if="{{item.hasAiEncourage}}" class="ai-section">
+        <text class="ai-title">AI 鼓励</text>
+        <text class="ai-encourage">{{item.aiEncourage}}</text>
+      </view>
+
+      <view wx:if="{{item.hasAiSuggestion}}" class="ai-section">
+        <text class="ai-title">今日小建议</text>
+        <view
+          wx:for="{{item.aiSuggestion}}"
+          wx:for-item="tip"
+          wx:for-index="sidx"
+          wx:key="sidx"
+          class="ai-tip-row"
+        >
+          <text class="ai-tip-dot">·</text>
+          <text class="ai-tip-text">{{tip}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

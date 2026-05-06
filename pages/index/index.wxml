@@ -1,0 +1,27 @@
+<!-- 首页：今日日期 + 心情选择 + 记录成功后提示（逻辑在 index.js） -->
+<view class="page">
+  <view class="header">
+    <text class="header-label">今天是</text>
+    <text class="header-date">{{dateDisplay}}</text>
+    <text class="header-week">{{weekdayText}}</text>
+  </view>
+
+  <view class="section-title">此刻的心情是？</view>
+
+  <view class="mood-grid">
+    <view
+      wx:for="{{moods}}"
+      wx:key="key"
+      class="mood-card {{selectedKey === item.key ? 'mood-card--active' : ''}}"
+      data-key="{{item.key}}"
+      data-label="{{item.label}}"
+      data-emoji="{{item.emoji}}"
+      bindtap="onMoodTap"
+     style="width: 329rpx; display: block; box-sizing: border-box">
+      <text class="mood-emoji">{{item.emoji}}</text>
+      <text class="mood-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="hint">点选心情后会弹出输入框，可写一句话（也可留空直接保存）</view>
+</view>

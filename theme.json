@@ -1,0 +1,18 @@
+{
+  "light": {
+    "navBgColor": "#f5f5f7",
+    "navTxtStyle": "black",
+    "pageBgColor": "#f5f5f7",
+    "tabBarBgColor": "#f7f7f7",
+    "tabBarTextColor": "#8a8a8e",
+    "tabBarSelectedColor": "#007aff"
+  },
+  "dark": {
+    "navBgColor": "#1c1c1e",
+    "navTxtStyle": "white",
+    "pageBgColor": "#000000",
+    "tabBarBgColor": "#1c1c1e",
+    "tabBarTextColor": "#98989d",
+    "tabBarSelectedColor": "#0a84ff"
+  }
+}
